@@ -63,6 +63,14 @@ Requests spend the same credits as the website: every account gets 3 free credit
 
 If the YouTubeTranscript.net MCP server is connected to your agent, the skills call its tools first (`get_transcript`, `get_video_info`, `list_transcripts`, `download_transcript`, `create_batch`, `get_batch`, `export_batch`, `get_usage`). Without it, the same skills run `curl` against `https://api.youtubetranscript.net`. Both paths use the same account and credits.
 
+Connect it in Claude Code with [`@youtubetranscript/mcp`](https://www.npmjs.com/package/@youtubetranscript/mcp):
+
+```sh
+claude mcp add youtubetranscript --env YTT_API_KEY=ytt_... -- npx -y @youtubetranscript/mcp
+```
+
+Other clients: see <https://youtubetranscript.net/mcp> or the [MCP server repository](https://github.com/youtube-transcript/youtubetranscript-mcp).
+
 ## Try it
 
 - "Get the transcript of https://www.youtube.com/watch?v=jNQXAC9IVRw"
