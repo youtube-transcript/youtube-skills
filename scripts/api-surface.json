@@ -1,0 +1,144 @@
+{
+  "_comment": "Subset of https://api.youtubetranscript.net/openapi.json used to check the curl examples in skills/. Regenerate when the API changes.",
+  "paths": {
+    "/v1/transcript": {
+      "POST": {
+        "query": [],
+        "headers": [
+          "Idempotency-Key"
+        ],
+        "body": [
+          "url",
+          "platform",
+          "externalId",
+          "language",
+          "format",
+          "includeTimestamp",
+          "sendMetadata",
+          "waitMs",
+          "confirmCredits"
+        ]
+      }
+    },
+    "/v1/transcript/info": {
+      "GET": {
+        "query": [
+          "url",
+          "platform",
+          "externalId"
+        ],
+        "headers": [],
+        "body": []
+      }
+    },
+    "/v1/transcript/job/{id}": {
+      "GET": {
+        "query": [],
+        "headers": [],
+        "body": []
+      }
+    },
+    "/v1/transcript/job/{id}/events": {
+      "GET": {
+        "query": [],
+        "headers": [],
+        "body": []
+      }
+    },
+    "/v1/library/transcripts": {
+      "GET": {
+        "query": [
+          "q",
+          "lang",
+          "sort",
+          "page",
+          "pageSize"
+        ],
+        "headers": [],
+        "body": []
+      }
+    },
+    "/v1/library/transcripts/{platform}/{externalId}": {
+      "GET": {
+        "query": [
+          "language"
+        ],
+        "headers": [],
+        "body": []
+      },
+      "DELETE": {
+        "query": [
+          "language"
+        ],
+        "headers": [],
+        "body": []
+      }
+    },
+    "/v1/library/transcripts/{platform}/{externalId}/download": {
+      "GET": {
+        "query": [
+          "format",
+          "language"
+        ],
+        "headers": [],
+        "body": []
+      }
+    },
+    "/v1/usage": {
+      "GET": {
+        "query": [],
+        "headers": [],
+        "body": []
+      }
+    },
+    "/v1/batch": {
+      "POST": {
+        "query": [],
+        "headers": [],
+        "body": [
+          "items",
+          "playlist",
+          "channel",
+          "language",
+          "limit",
+          "name"
+        ]
+      }
+    },
+    "/v1/batch/{batchId}": {
+      "GET": {
+        "query": [
+          "maxResults",
+          "pageToken"
+        ],
+        "headers": [],
+        "body": []
+      }
+    },
+    "/v1/batch/{batchId}/export": {
+      "GET": {
+        "query": [
+          "format",
+          "files",
+          "timestamps"
+        ],
+        "headers": [],
+        "body": []
+      }
+    },
+    "/v1/batch/{batchId}/retry": {
+      "POST": {
+        "query": [],
+        "headers": [],
+        "body": []
+      }
+    },
+    "/v1/library/batches/{batchId}": {
+      "DELETE": {
+        "query": [],
+        "headers": [],
+        "body": []
+      }
+    }
+  }
+}

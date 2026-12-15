@@ -1,0 +1,27 @@
+{
+  "name": "youtube-transcript",
+  "owner": {
+    "name": "YouTubeTranscript.net",
+    "url": "https://youtubetranscript.net"
+  },
+  "metadata": {
+    "description": "YouTube transcript, subtitle and playlist skills for AI coding agents, powered by YouTubeTranscript.net."
+  },
+  "plugins": [
+    {
+      "name": "youtube-skills",
+      "source": "./",
+      "description": "Fetch YouTube transcripts, download SRT and VTT subtitle files, transcribe playlists and channels in batches, and check credits. MCP first, REST fallback.",
+      "version": "0.1.0",
+      "author": {
+        "name": "YouTubeTranscript.net",
+        "url": "https://youtubetranscript.net"
+      },
+      "homepage": "https://youtubetranscript.net/skills",
+      "repository": "https://github.com/youtube-transcript/youtube-skills",
+      "license": "MIT",
+      "keywords": ["youtube", "transcript", "subtitles", "captions", "srt", "vtt", "playlist"],
+      "category": "productivity"
+    }
+  ]
+}
