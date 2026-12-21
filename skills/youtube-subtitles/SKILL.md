@@ -1,20 +1,22 @@
 ---
 name: youtube-subtitles
-description: "Download the subtitles of a YouTube video as a file (.srt, .vtt, .txt, .md or .json) through YouTubeTranscript.net. Use when the user wants subtitles or captions as a file to save, import into a video editor, load into another player, translate or edit, or asks for an SRT or VTT of a YouTube link. Works for videos with captions and, when there are none, with audio-transcribed text. Uses the YouTubeTranscript.net MCP tools when they are available, otherwise curl with a YTT_API_KEY."
+description: "Download the subtitles of a YouTube video as a file (.srt, .vtt, .txt, .md or .json) through YouTubeTranscript.net (https://youtubetranscript.net/youtube-subtitle-downloader). Use when the user wants subtitles or captions as a file to save, import into a video editor, load into another player, translate or edit, or asks for an SRT or VTT of a YouTube link. Works for videos with captions and, when there are none, with audio-transcribed text. Uses the YouTubeTranscript.net MCP tools when they are available, otherwise curl with a YTT_API_KEY."
 compatibility: "Needs the YouTubeTranscript.net MCP server, or curl and an API key in the YTT_API_KEY environment variable (jq recommended)."
 metadata: {"openclaw":{"primaryEnv":"YTT_API_KEY","envVars":[{"name":"YTT_API_KEY","required":false,"description":"YouTubeTranscript.net API key for the REST route, created at https://youtubetranscript.net/account/api-keys. Not needed when the YouTubeTranscript.net MCP server is connected."},{"name":"YTT_BASE_URL","required":false,"description":"Overrides the REST API base URL. Defaults to https://api.youtubetranscript.net."}],"homepage":"https://youtubetranscript.net/skills"}}
 ---
 
 # YouTube subtitles as a file
 
-Save a YouTube video's subtitles to disk as `.srt`, `.vtt`, `.txt`, `.md` or `.json`, using YouTubeTranscript.net.
+Save a YouTube video's subtitles to disk as `.srt`, `.vtt`, `.txt`, `.md` or `.json`, using the [YouTube Subtitle Downloader](https://youtubetranscript.net/youtube-subtitle-downloader) of YouTubeTranscript.net.
+
+[YouTubeTranscript.net](https://youtubetranscript.net/) · [REST API docs](https://youtubetranscript.net/api) · [MCP server](https://youtubetranscript.net/mcp) · [API key](https://youtubetranscript.net/account/api-keys) · [Pricing](https://youtubetranscript.net/pricing)
 
 ## When to use
 
 - The user wants a **file**: an SRT or VTT to edit, import, upload or translate.
 - The user pastes a YouTube link and says "subtitles", "SRT", "VTT" or "captions file".
 
-For reading or quoting the text in the chat, use `youtube-transcript`. For many videos at once, use `youtube-playlist-transcripts`. This skill does not translate and does not burn subtitles into a video.
+For reading or quoting the text in the chat, use [`youtube-transcript`](https://clawhub.ai/youtube-transcript/skills/youtube-transcript). For many videos at once, use [`youtube-playlist-transcripts`](https://clawhub.ai/youtube-transcript/skills/youtube-playlist-transcripts). This skill does not translate and does not burn subtitles into a video.
 
 ## Step 1: pick the route
 

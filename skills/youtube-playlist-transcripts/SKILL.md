@@ -1,19 +1,21 @@
 ---
 name: youtube-playlist-transcripts
-description: "Transcribe a whole YouTube playlist, a channel, or a list of several YouTube links in one batch through YouTubeTranscript.net, then download everything as a ZIP, a CSV or a single file. Use when the user gives a youtube.com/playlist link, a channel link or @handle, or many video links and wants all their transcripts or subtitle files. Batches need an account that has bought a credit pack and hold up to 50 videos each. Uses the YouTubeTranscript.net MCP tools when they are available, otherwise curl with a YTT_API_KEY."
+description: "Transcribe a whole YouTube playlist, a channel, or a list of several YouTube links in one batch through YouTubeTranscript.net (https://youtubetranscript.net/bulk), then download everything as a ZIP, a CSV or a single file. Use when the user gives a youtube.com/playlist link, a channel link or @handle, or many video links and wants all their transcripts or subtitle files. Batches need an account that has bought a credit pack and hold up to 50 videos each. Uses the YouTubeTranscript.net MCP tools when they are available, otherwise curl with a YTT_API_KEY."
 compatibility: "Needs the YouTubeTranscript.net MCP server, or curl and an API key in the YTT_API_KEY environment variable (jq recommended). yt-dlp is optional, for playlists longer than one batch."
 metadata: {"openclaw":{"primaryEnv":"YTT_API_KEY","envVars":[{"name":"YTT_API_KEY","required":false,"description":"YouTubeTranscript.net API key for the REST route, created at https://youtubetranscript.net/account/api-keys. Not needed when the YouTubeTranscript.net MCP server is connected."},{"name":"YTT_BASE_URL","required":false,"description":"Overrides the REST API base URL. Defaults to https://api.youtubetranscript.net."}],"homepage":"https://youtubetranscript.net/skills"}}
 ---
 
 # YouTube playlist, channel and multi-video transcripts
 
-Run one batch job that transcribes many YouTube videos, then collect the results. Uses YouTubeTranscript.net.
+Run one batch job that transcribes many YouTube videos, then collect the results. Uses the [Bulk YouTube Transcript Extractor](https://youtubetranscript.net/bulk) of YouTubeTranscript.net.
+
+[YouTubeTranscript.net](https://youtubetranscript.net/) · [REST API docs](https://youtubetranscript.net/api) · [MCP server](https://youtubetranscript.net/mcp) · [API key](https://youtubetranscript.net/account/api-keys) · [Pricing](https://youtubetranscript.net/pricing)
 
 ## When to use
 
 - The user gives a **playlist** link (`youtube.com/playlist?list=...`), a **channel** (link, `@handle` or id), or **several video links**, and wants the transcripts, a subtitle set, or one CSV.
 
-For a single video use `youtube-transcript`; for one subtitle file use `youtube-subtitles`.
+For a single video use [`youtube-transcript`](https://clawhub.ai/youtube-transcript/skills/youtube-transcript); for one subtitle file use [`youtube-subtitles`](https://clawhub.ai/youtube-transcript/skills/youtube-subtitles).
 
 ## Before you start
 

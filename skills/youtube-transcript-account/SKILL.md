@@ -1,13 +1,15 @@
 ---
 name: youtube-transcript-account
-description: "Check YouTubeTranscript.net credits and limits, and list, reread or delete the transcripts saved in the user's library. Use when the user asks how many credits or free transcripts are left, whether they can afford a long video or a batch, which videos they transcribed before, or wants to reread, search or remove a saved transcript without paying again. Uses the YouTubeTranscript.net MCP tools (get_usage, list_transcripts) when they are available, otherwise curl with a YTT_API_KEY."
+description: "Check YouTubeTranscript.net credits (https://youtubetranscript.net/pricing) and limits, and list, reread or delete the transcripts saved in the user's library. Use when the user asks how many credits or free transcripts are left, whether they can afford a long video or a batch, which videos they transcribed before, or wants to reread, search or remove a saved transcript without paying again. Uses the YouTubeTranscript.net MCP tools (get_usage, list_transcripts) when they are available, otherwise curl with a YTT_API_KEY."
 compatibility: "Needs the YouTubeTranscript.net MCP server, or curl and an API key in the YTT_API_KEY environment variable (jq recommended)."
 metadata: {"openclaw":{"primaryEnv":"YTT_API_KEY","envVars":[{"name":"YTT_API_KEY","required":false,"description":"YouTubeTranscript.net API key for the REST route, created at https://youtubetranscript.net/account/api-keys. Not needed when the YouTubeTranscript.net MCP server is connected."},{"name":"YTT_BASE_URL","required":false,"description":"Overrides the REST API base URL. Defaults to https://api.youtubetranscript.net."}],"homepage":"https://youtubetranscript.net/skills"}}
 ---
 
 # YouTubeTranscript.net credits and library
 
-Answer "how many credits do I have", "what did I transcribe before" and "show me that transcript again" for the user's YouTubeTranscript.net account.
+Answer "how many credits do I have", "what did I transcribe before" and "show me that transcript again" for the user's [YouTubeTranscript.net](https://youtubetranscript.net/) account: [credits and pricing](https://youtubetranscript.net/pricing) and the transcripts saved in its library.
+
+[YouTubeTranscript.net](https://youtubetranscript.net/) · [REST API docs](https://youtubetranscript.net/api) · [MCP server](https://youtubetranscript.net/mcp) · [API key](https://youtubetranscript.net/account/api-keys) · [Pricing](https://youtubetranscript.net/pricing)
 
 ## When to use
 
@@ -15,7 +17,7 @@ Answer "how many credits do I have", "what did I transcribe before" and "show me
 - The user asks what they **already transcribed**, or wants to reread, quote or search a saved transcript.
 - The user asks to **remove** a saved transcript.
 
-To fetch a new transcript use `youtube-transcript`; for batches use `youtube-playlist-transcripts`.
+To fetch a new transcript use [`youtube-transcript`](https://clawhub.ai/youtube-transcript/skills/youtube-transcript); for batches use [`youtube-playlist-transcripts`](https://clawhub.ai/youtube-transcript/skills/youtube-playlist-transcripts).
 
 ## Step 1: pick the route
 
