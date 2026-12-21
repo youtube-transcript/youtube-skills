@@ -32,7 +32,9 @@ function readJson(rel) {
 // Frontmatter
 // ---------------------------------------------------------------------------
 
-const FRONTMATTER_KEYS = new Set(["name", "description", "license", "compatibility", "metadata", "allowed-tools"]);
+// No "license" key: ClawHub publishes every skill under MIT-0 and rejects conflicting terms in
+// SKILL.md. The repository's MIT license stays in LICENSE and the plugin manifest.
+const FRONTMATTER_KEYS = new Set(["name", "description", "compatibility", "metadata", "allowed-tools"]);
 const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 function parseFrontmatter(rel, text) {
@@ -63,6 +65,38 @@ function parseFrontmatter(rel, text) {
     }
   }
   return data;
+}
+
+// ---------------------------------------------------------------------------
+// ClawHub metadata
+// ---------------------------------------------------------------------------
+
+// ClawHub's security analysis flags environment variables a skill uses but does not declare.
+// Both are optional: the MCP route needs neither.
+const SKILL_ENV_VARS = ["YTT_API_KEY", "YTT_BASE_URL"];
+
+function checkClawHubMetadata(rel, raw) {
+  let metadata;
+  try {
+    metadata = JSON.parse(raw ?? "");
+  } catch {
+    check(false, `${rel}: metadata must be one line of JSON with an "openclaw" object`);
+    return;
+  }
+  const openclaw = metadata?.openclaw;
+  check(openclaw?.primaryEnv === "YTT_API_KEY", `${rel}: metadata.openclaw.primaryEnv must be YTT_API_KEY`);
+  check(!openclaw?.requires?.env, `${rel}: metadata.openclaw.requires.env would make the API key mandatory; declare it in envVars`);
+  const declared = new Map((openclaw?.envVars ?? []).map((entry) => [entry.name, entry]));
+  for (const name of SKILL_ENV_VARS) {
+    const entry = declared.get(name);
+    check(Boolean(entry), `${rel}: metadata.openclaw.envVars does not declare ${name}`);
+    check(entry?.required === false, `${rel}: ${name} must be declared with required: false`);
+    check(Boolean(entry?.description), `${rel}: ${name} needs a description`);
+  }
+  check(
+    openclaw?.homepage === "https://youtubetranscript.net/skills",
+    `${rel}: metadata.openclaw.homepage must be https://youtubetranscript.net/skills`,
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -177,6 +211,7 @@ for (const name of skillNames) {
   check((fm.description ?? "").length <= 1024, `${rel}: description is ${(fm.description ?? "").length} characters (max 1024)`);
   check(!/[<>]/.test(fm.description ?? ""), `${rel}: description must not contain angle brackets`);
   check((fm.compatibility ?? "").length <= 500, `${rel}: compatibility is longer than 500 characters`);
+  checkClawHubMetadata(rel, fm.metadata);
   check(!NON_ENGLISH_RE.test(text), `${rel}: contains non-English text (this repository is English only)`);
   check(!/ytt_[A-Za-z0-9_-]{16,}/.test(text), `${rel}: looks like it contains a real API key`);
 

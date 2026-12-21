@@ -1,8 +1,8 @@
 ---
 name: youtube-subtitles
 description: "Download the subtitles of a YouTube video as a file (.srt, .vtt, .txt, .md or .json) through YouTubeTranscript.net. Use when the user wants subtitles or captions as a file to save, import into a video editor, load into another player, translate or edit, or asks for an SRT or VTT of a YouTube link. Works for videos with captions and, when there are none, with audio-transcribed text. Uses the YouTubeTranscript.net MCP tools when they are available, otherwise curl with a YTT_API_KEY."
-license: MIT
 compatibility: "Needs the YouTubeTranscript.net MCP server, or curl and an API key in the YTT_API_KEY environment variable (jq recommended)."
+metadata: {"openclaw":{"primaryEnv":"YTT_API_KEY","envVars":[{"name":"YTT_API_KEY","required":false,"description":"YouTubeTranscript.net API key for the REST route, created at https://youtubetranscript.net/account/api-keys. Not needed when the YouTubeTranscript.net MCP server is connected."},{"name":"YTT_BASE_URL","required":false,"description":"Overrides the REST API base URL. Defaults to https://api.youtubetranscript.net."}],"homepage":"https://youtubetranscript.net/skills"}}
 ---
 
 # YouTube subtitles as a file

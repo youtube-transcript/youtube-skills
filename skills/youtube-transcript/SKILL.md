@@ -1,8 +1,8 @@
 ---
 name: youtube-transcript
 description: "Get the transcript of a YouTube video or Short through YouTubeTranscript.net, with or without timestamps and in a chosen caption language. Use when the user pastes a youtube.com, youtu.be or youtube.com/shorts link, or asks for the transcript, captions, spoken words or a text version of a YouTube video, or wants to read, quote, search or analyze what is said in one. Also returns free video details (title, channel, length, chapters, caption languages). Uses the YouTubeTranscript.net MCP tools when they are available, otherwise the REST API with a YTT_API_KEY."
-license: MIT
 compatibility: "Needs the YouTubeTranscript.net MCP server, or curl and an API key in the YTT_API_KEY environment variable (jq recommended)."
+metadata: {"openclaw":{"primaryEnv":"YTT_API_KEY","envVars":[{"name":"YTT_API_KEY","required":false,"description":"YouTubeTranscript.net API key for the REST route, created at https://youtubetranscript.net/account/api-keys. Not needed when the YouTubeTranscript.net MCP server is connected."},{"name":"YTT_BASE_URL","required":false,"description":"Overrides the REST API base URL. Defaults to https://api.youtubetranscript.net."}],"homepage":"https://youtubetranscript.net/skills"}}
 ---
 
 # YouTube transcript

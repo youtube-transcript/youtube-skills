@@ -1,8 +1,8 @@
 ---
 name: youtube-playlist-transcripts
 description: "Transcribe a whole YouTube playlist, a channel, or a list of several YouTube links in one batch through YouTubeTranscript.net, then download everything as a ZIP, a CSV or a single file. Use when the user gives a youtube.com/playlist link, a channel link or @handle, or many video links and wants all their transcripts or subtitle files. Batches need an account that has bought a credit pack and hold up to 50 videos each. Uses the YouTubeTranscript.net MCP tools when they are available, otherwise curl with a YTT_API_KEY."
-license: MIT
 compatibility: "Needs the YouTubeTranscript.net MCP server, or curl and an API key in the YTT_API_KEY environment variable (jq recommended). yt-dlp is optional, for playlists longer than one batch."
+metadata: {"openclaw":{"primaryEnv":"YTT_API_KEY","envVars":[{"name":"YTT_API_KEY","required":false,"description":"YouTubeTranscript.net API key for the REST route, created at https://youtubetranscript.net/account/api-keys. Not needed when the YouTubeTranscript.net MCP server is connected."},{"name":"YTT_BASE_URL","required":false,"description":"Overrides the REST API base URL. Defaults to https://api.youtubetranscript.net."}],"homepage":"https://youtubetranscript.net/skills"}}
 ---
 
 # YouTube playlist, channel and multi-video transcripts

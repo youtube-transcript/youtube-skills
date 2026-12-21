@@ -1,0 +1,45 @@
+name: clawhub
+
+# Publishes every new or changed skill under skills/ to ClawHub, under the organization
+# publisher named by the CLAWHUB_OWNER repository variable. `clawhub sync` compares each
+# skill with its latest published version and bumps the patch version of the ones that changed.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+  workflow_dispatch:
+
+concurrency:
+  group: clawhub-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      CLAWHUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm test
+      - run: npm install -g clawhub@0.28.0
+      - name: Log in to ClawHub
+        env:
+          CLAWHUB_TOKEN: ${{ secrets.CLAWHUB_TOKEN }}
+        run: clawhub login --token "$CLAWHUB_TOKEN" --no-browser --label github-actions
+      - name: Publish new or changed skills
+        env:
+          CLAWHUB_OWNER: ${{ vars.CLAWHUB_OWNER }}
+        run: |
+          clawhub --no-input sync --all \
+            --owner "$CLAWHUB_OWNER" \
+            --changelog "$(git log -1 --format=%s)" \
+            --source-repo "$GITHUB_REPOSITORY" \
+            --source-commit "$GITHUB_SHA" \
+            --source-ref "$GITHUB_REF_NAME"

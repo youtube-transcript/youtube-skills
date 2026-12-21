@@ -90,6 +90,12 @@ npm test
 
 The check parses every `SKILL.md` frontmatter (name equals the folder name, description at most 1024 characters), validates `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`, and checks every `curl` example in the skills against `scripts/api-surface.json`: paths, methods, query parameters, headers and request body fields. `api-surface.json` is a subset of <https://api.youtubetranscript.net/openapi.json>; regenerate it when the API changes.
 
+It also checks the ClawHub metadata in each frontmatter: `YTT_API_KEY` and `YTT_BASE_URL` are declared as optional environment variables (the MCP route needs neither), and there is no `license` key, because ClawHub publishes every skill under MIT-0.
+
+### Publishing to ClawHub
+
+Every push to `main` that changes `skills/` runs `.github/workflows/clawhub.yml`, which publishes the new or changed skills to [ClawHub](https://clawhub.ai) with `clawhub sync` and bumps their patch version. It needs the `CLAWHUB_TOKEN` repository secret and the `CLAWHUB_OWNER` repository variable (the ClawHub organization handle). Run it by hand from the Actions tab to publish without a change.
+
 ## License
 
 [MIT](LICENSE)
