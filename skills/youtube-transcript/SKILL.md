@@ -21,8 +21,10 @@ Use a different skill when the request is about:
 - a **subtitle file** (`.srt`, `.vtt`) to save: [`youtube-subtitles`](https://clawhub.ai/youtube-transcript/skills/youtube-subtitles)
 - a **playlist or channel**, or many videos at once: [`youtube-playlist-transcripts`](https://clawhub.ai/youtube-transcript/skills/youtube-playlist-transcripts)
 - **credits, usage or past transcripts**: [`youtube-transcript-account`](https://clawhub.ai/youtube-transcript/skills/youtube-transcript-account)
+- **finding videos** when there is no link: `youtube-search`
+- a **finished piece** made from the video: `youtube-summary`, `youtube-study-notes`, `youtube-to-article`, `youtube-chapters`, `youtube-clip-finder`, or `youtube-research` for several videos
 
-This skill cannot read the picture, only the spoken words. It does not search YouTube and does not handle other video sites.
+This skill cannot read the picture, only the spoken words. It does not handle other video sites.
 
 ## Step 1: pick the route
 

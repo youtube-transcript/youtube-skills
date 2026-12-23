@@ -31,6 +31,23 @@
         "body": []
       }
     },
+    "/v1/search": {
+      "GET": {
+        "query": [
+          "q",
+          "type",
+          "channel",
+          "sort",
+          "uploaded",
+          "duration",
+          "captions",
+          "page",
+          "limit"
+        ],
+        "headers": [],
+        "body": []
+      }
+    },
     "/v1/transcript/job/{id}": {
       "GET": {
         "query": [],

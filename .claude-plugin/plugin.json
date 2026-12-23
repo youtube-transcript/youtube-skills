@@ -1,7 +1,7 @@
 {
   "name": "youtube-skills",
-  "version": "0.1.0",
-  "description": "Agent Skills that fetch YouTube transcripts, subtitle files and playlist or channel batches through YouTubeTranscript.net, with MCP first and a REST fallback.",
+  "version": "0.2.0",
+  "description": "Agent Skills for YouTube: search, transcripts, subtitle files and batches through YouTubeTranscript.net, plus summaries, study notes, research, clips, articles, chapters, subtitle translation, channel monitoring and thumbnails.",
   "author": {
     "name": "YouTubeTranscript.net",
     "url": "https://youtubetranscript.net"
@@ -9,6 +9,6 @@
   "homepage": "https://youtubetranscript.net/skills",
   "repository": "https://github.com/youtube-transcript/youtube-skills",
   "license": "MIT",
-  "keywords": ["youtube", "transcript", "subtitles", "captions", "srt", "vtt", "playlist", "skills"],
+  "keywords": ["youtube", "transcript", "subtitles", "captions", "srt", "vtt", "playlist", "youtube-search", "summary", "skills"],
   "skills": "./skills/"
 }

@@ -16,7 +16,7 @@ Save a YouTube video's subtitles to disk as `.srt`, `.vtt`, `.txt`, `.md` or `.j
 - The user wants a **file**: an SRT or VTT to edit, import, upload or translate.
 - The user pastes a YouTube link and says "subtitles", "SRT", "VTT" or "captions file".
 
-For reading or quoting the text in the chat, use [`youtube-transcript`](https://clawhub.ai/youtube-transcript/skills/youtube-transcript). For many videos at once, use [`youtube-playlist-transcripts`](https://clawhub.ai/youtube-transcript/skills/youtube-playlist-transcripts). This skill does not translate and does not burn subtitles into a video.
+For reading or quoting the text in the chat, use [`youtube-transcript`](https://clawhub.ai/youtube-transcript/skills/youtube-transcript). For many videos at once, use [`youtube-playlist-transcripts`](https://clawhub.ai/youtube-transcript/skills/youtube-playlist-transcripts). To translate the file, use `youtube-subtitle-translator`. This skill does not burn subtitles into a video.
 
 ## Step 1: pick the route
 

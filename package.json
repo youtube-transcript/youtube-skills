@@ -1,8 +1,8 @@
 {
   "name": "youtube-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Agent Skills for YouTube transcripts and subtitles, powered by YouTubeTranscript.net.",
+  "description": "Agent Skills for YouTube: search, transcripts, subtitles, summaries, notes, clips and more, powered by YouTubeTranscript.net.",
   "type": "module",
   "license": "MIT",
   "repository": "github:youtube-transcript/youtube-skills",
@@ -11,7 +11,8 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node scripts/validate.mjs",
-    "validate": "node scripts/validate.mjs"
+    "test": "node scripts/validate.mjs && python3 -m unittest discover -s tests",
+    "validate": "node scripts/validate.mjs",
+    "sync": "node scripts/sync-shared.mjs"
   }
 }

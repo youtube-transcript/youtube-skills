@@ -7,6 +7,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { withShared } from "./sync-shared.mjs";
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const failures = [];
 let checks = 0;
@@ -71,11 +73,11 @@ function parseFrontmatter(rel, text) {
 // ClawHub metadata
 // ---------------------------------------------------------------------------
 
-// ClawHub's security analysis flags environment variables a skill uses but does not declare.
-// Both are optional: the MCP route needs neither.
+// ClawHub's security analysis flags environment variables a skill uses but does not declare, so a
+// skill that mentions the API key declares both. Both are optional: the MCP route needs neither.
 const SKILL_ENV_VARS = ["YTT_API_KEY", "YTT_BASE_URL"];
 
-function checkClawHubMetadata(rel, raw) {
+function checkClawHubMetadata(rel, raw, usesApi) {
   let metadata;
   try {
     metadata = JSON.parse(raw ?? "");
@@ -84,6 +86,14 @@ function checkClawHubMetadata(rel, raw) {
     return;
   }
   const openclaw = metadata?.openclaw;
+  check(
+    openclaw?.homepage === "https://youtubetranscript.net/skills",
+    `${rel}: metadata.openclaw.homepage must be https://youtubetranscript.net/skills`,
+  );
+  if (!usesApi) {
+    check(!openclaw?.primaryEnv && !openclaw?.envVars, `${rel}: declares an API key it does not use`);
+    return;
+  }
   check(openclaw?.primaryEnv === "YTT_API_KEY", `${rel}: metadata.openclaw.primaryEnv must be YTT_API_KEY`);
   check(!openclaw?.requires?.env, `${rel}: metadata.openclaw.requires.env would make the API key mandatory; declare it in envVars`);
   const declared = new Map((openclaw?.envVars ?? []).map((entry) => [entry.name, entry]));
@@ -93,10 +103,6 @@ function checkClawHubMetadata(rel, raw) {
     check(entry?.required === false, `${rel}: ${name} must be declared with required: false`);
     check(Boolean(entry?.description), `${rel}: ${name} needs a description`);
   }
-  check(
-    openclaw?.homepage === "https://youtubetranscript.net/skills",
-    `${rel}: metadata.openclaw.homepage must be https://youtubetranscript.net/skills`,
-  );
 }
 
 // ---------------------------------------------------------------------------
@@ -120,6 +126,7 @@ const MCP_TOOLS = new Set([
   "get_batch",
   "export_batch",
   "get_usage",
+  "search_youtube",
 ]);
 const RESERVED_VARS = new Set(["LANG", "LANGUAGE", "LC_ALL", "PATH", "HOME", "USER", "SHELL", "TMPDIR", "PWD", "TERM"]);
 const NON_ENGLISH_RE = /[぀-ヿ㐀-鿿가-힯Ѐ-ӿ؀-ۿ]/;
@@ -211,7 +218,8 @@ for (const name of skillNames) {
   check((fm.description ?? "").length <= 1024, `${rel}: description is ${(fm.description ?? "").length} characters (max 1024)`);
   check(!/[<>]/.test(fm.description ?? ""), `${rel}: description must not contain angle brackets`);
   check((fm.compatibility ?? "").length <= 500, `${rel}: compatibility is longer than 500 characters`);
-  checkClawHubMetadata(rel, fm.metadata);
+  checkClawHubMetadata(rel, fm.metadata, /YTT_API_KEY/.test(text.replace(/^metadata:.*$/m, "")));
+  check(withShared(text) === text, `${rel}: a shared section differs from shared/ (run npm run sync)`);
   check(!NON_ENGLISH_RE.test(text), `${rel}: contains non-English text (this repository is English only)`);
   check(!/ytt_[A-Za-z0-9_-]{16,}/.test(text), `${rel}: looks like it contains a real API key`);
 
@@ -224,13 +232,18 @@ for (const name of skillNames) {
   }
 
   // MCP tool names.
-  for (const m of body.matchAll(/`((?:get|list|download|create|export)_[a-z_]+)`/g)) {
+  for (const m of body.matchAll(/`((?:get|list|download|create|export|search)_[a-z_]+)`/g)) {
     check(MCP_TOOLS.has(m[1]), `${rel}: refers to unknown MCP tool \`${m[1]}\``);
   }
 
   // Every /v1 path mentioned anywhere must exist.
   for (const m of body.matchAll(/\/v1\/[A-Za-z0-9_/{}$-]+/g)) {
     check(Boolean(findSurfacePath(m[0])), `${rel}: mentions ${m[0]}, which is not in the API`);
+  }
+
+  // Every script a command runs must ship with the skill.
+  for (const m of body.matchAll(/python3 (scripts\/[\w.-]+)/g)) {
+    check(exists(`skills/${name}/${m[1]}`), `${rel}: runs ${m[1]}, which is not in the skill`);
   }
 
   // Every curl example, checked against the API surface; every shell variable must be set
@@ -241,6 +254,7 @@ for (const name of skillNames) {
       check(!RESERVED_VARS.has(m[1]), `${rel}: a command block assigns ${m[1]}, which is a system variable`);
       assigned.add(m[1]);
     }
+    for (const m of block[1].matchAll(/\bfor ([A-Z][A-Z0-9_]*) in\b/g)) assigned.add(m[1]);
     for (const m of block[1].matchAll(/\$\{?([A-Z][A-Z0-9_]*)/g)) {
       check(assigned.has(m[1]), `${rel}: a command block uses $${m[1]} before any block sets it`);
     }

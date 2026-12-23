@@ -15,7 +15,7 @@ Run one batch job that transcribes many YouTube videos, then collect the results
 
 - The user gives a **playlist** link (`youtube.com/playlist?list=...`), a **channel** (link, `@handle` or id), or **several video links**, and wants the transcripts, a subtitle set, or one CSV.
 
-For a single video use [`youtube-transcript`](https://clawhub.ai/youtube-transcript/skills/youtube-transcript); for one subtitle file use [`youtube-subtitles`](https://clawhub.ai/youtube-transcript/skills/youtube-subtitles).
+To find a playlist or channel by name, use `youtube-search`. For a single video use [`youtube-transcript`](https://clawhub.ai/youtube-transcript/skills/youtube-transcript); for one subtitle file use [`youtube-subtitles`](https://clawhub.ai/youtube-transcript/skills/youtube-subtitles).
 
 ## Before you start
 
