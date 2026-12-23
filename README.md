@@ -12,7 +12,7 @@ Each skill is a plain `SKILL.md` ([Agent Skills format](https://agentskills.io))
 |---|---|---|
 | [`youtube-transcript`](skills/youtube-transcript/SKILL.md) | Transcript of one YouTube video or Short, with or without timestamps, in a chosen caption language. Falls back to transcribing the audio when a video has no captions. Also video details. | `POST /v1/transcript`, `GET /v1/transcript/job/{id}`, `GET /v1/transcript/info` |
 | [`youtube-subtitles`](skills/youtube-subtitles/SKILL.md) | Subtitles as a file: SRT, VTT, TXT, Markdown or JSON. | `POST /v1/transcript`, `GET /v1/transcript/job/{id}`, `GET /v1/library/transcripts/youtube/{id}/download` |
-| [`youtube-playlist-transcripts`](skills/youtube-playlist-transcripts/SKILL.md) | A whole playlist, a channel or a list of videos in one batch (up to 50 videos, needs a bought credit pack), exported as ZIP, CSV or a single file. | `POST /v1/batch`, `GET /v1/batch/{id}`, `GET /v1/batch/{id}/export`, `POST /v1/batch/{id}/retry`, `GET /v1/usage` |
+| [`youtube-playlist-transcripts`](skills/youtube-playlist-transcripts/SKILL.md) | A whole playlist, a channel or a list of videos in one batch (up to 1,000 videos, needs a bought credit pack), exported as ZIP, CSV or a single file. | `POST /v1/batch`, `GET /v1/batch/{id}`, `GET /v1/batch/{id}/export`, `POST /v1/batch/{id}/stop`, `POST /v1/batch/{id}/retry`, `GET /v1/usage` |
 | [`youtube-transcript-account`](skills/youtube-transcript-account/SKILL.md) | Credits and limits, plus the library of transcripts you already fetched: list, reread for free, delete. | `GET /v1/usage`, `GET /v1/library/transcripts`, `GET` and `DELETE /v1/library/transcripts/youtube/{id}` |
 
 ## Install

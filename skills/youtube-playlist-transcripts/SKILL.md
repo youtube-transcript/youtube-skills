@@ -1,6 +1,6 @@
 ---
 name: youtube-playlist-transcripts
-description: "Transcribe a whole YouTube playlist, a channel, or a list of several YouTube links in one batch through YouTubeTranscript.net (https://youtubetranscript.net/bulk), then download everything as a ZIP, a CSV or a single file. Use when the user gives a youtube.com/playlist link, a channel link or @handle, or many video links and wants all their transcripts or subtitle files. Batches need an account that has bought a credit pack and hold up to 50 videos each. Uses the YouTubeTranscript.net MCP tools when they are available, otherwise curl with a YTT_API_KEY."
+description: "Transcribe a whole YouTube playlist, a channel, or a list of several YouTube links in one batch through YouTubeTranscript.net (https://youtubetranscript.net/bulk), then download everything as a ZIP, a CSV or a single file. Use when the user gives a youtube.com/playlist link, a channel link or @handle, or many video links and wants all their transcripts or subtitle files. Batches need an account that has bought a credit pack and hold up to 1,000 videos each. Uses the YouTubeTranscript.net MCP tools when they are available, otherwise curl with a YTT_API_KEY."
 compatibility: "Needs the YouTubeTranscript.net MCP server, or curl and an API key in the YTT_API_KEY environment variable (jq recommended). yt-dlp is optional, for playlists longer than one batch."
 metadata: {"openclaw":{"primaryEnv":"YTT_API_KEY","envVars":[{"name":"YTT_API_KEY","required":false,"description":"YouTubeTranscript.net API key for the REST route, created at https://youtubetranscript.net/account/api-keys. Not needed when the YouTubeTranscript.net MCP server is connected."},{"name":"YTT_BASE_URL","required":false,"description":"Overrides the REST API base URL. Defaults to https://api.youtubetranscript.net."}],"homepage":"https://youtubetranscript.net/skills"}}
 ---
@@ -20,8 +20,8 @@ For a single video use [`youtube-transcript`](https://clawhub.ai/youtube-transcr
 ## Before you start
 
 - **Batches need a bought credit pack.** Accounts that only use the free daily credits cannot create batches (HTTP 402).
-- **One batch holds at most `batch.itemsPerJob` videos, currently 50.** `GET /v1/usage` reports it (`0` until a pack is bought).
-- **The API has no offset.** `limit` takes the first N videos of a playlist or channel. For a playlist longer than 50, get the video links yourself (the user pastes them, or `yt-dlp` is installed) and send them as `items`, 50 per batch. If you cannot get the links, tell the user that only the first 50 can be done.
+- **One batch holds at most `batch.itemsPerJob` videos, currently 1,000.** `GET /v1/usage` reports it (`0` until a pack is bought).
+- **The API has no offset.** `limit` takes the first N videos of a playlist or channel. For a playlist longer than 1,000, get the video links yourself (the user pastes them, or `yt-dlp` is installed) and send them as `items`, 1,000 per batch. If you cannot get the links, tell the user that only the first 1,000 can be done.
 - **Credits are spent per video**, when each video finishes: 1 credit per started 5 minutes of video (minimum 1), the same for captions and audio. Videos that fail are not charged. Cost is only known per video, so for an estimate sum `ceil(lengthSeconds / 300)` over `GET /v1/transcript/info` (free) of each video.
 - Tell the user how many videos you are about to send and the credits they have (`credits.available`), and wait for a yes unless they already told you to go ahead.
 
@@ -54,11 +54,11 @@ If `purchased` is `false` (or `videosPerBatch` is `0`), stop: tell the user batc
 
 Send exactly one of `playlist`, `channel` or `items`.
 
-A playlist (the first 50 videos, in the API's order):
+A playlist (at most the first `limit` videos, in the API's order):
 
 ```bash
 PLAYLIST='https://www.youtube.com/playlist?list=PLxxxxxxxxxxxx'   # link or id
-jq -n --arg playlist "$PLAYLIST" '{playlist: $playlist, limit: 50, language: "auto", name: "Playlist transcripts"}' |
+jq -n --arg playlist "$PLAYLIST" '{playlist: $playlist, limit: 1000, language: "auto", name: "Playlist transcripts"}' |
   curl -sS -o "$OUT" -w '%{http_code}\n' -X POST "$API/v1/batch" \
     -H "Authorization: Bearer $YTT_API_KEY" \
     -H "Content-Type: application/json" \
@@ -67,7 +67,7 @@ jq -n --arg playlist "$PLAYLIST" '{playlist: $playlist, limit: 50, language: "au
 
 A channel: replace `playlist` with `channel` (link, `@handle` or id).
 
-A list of videos (the user's links, up to 50 per batch):
+A list of videos (the user's links, up to 1,000 per batch):
 
 ```bash
 ITEMS='[{"url":"https://www.youtube.com/watch?v=jNQXAC9IVRw"},{"url":"https://youtu.be/9bZkp7q19f0"}]'
@@ -78,7 +78,7 @@ jq -n --argjson items "$ITEMS" '{items: $items, language: "auto", name: "My vide
     -d @-
 ```
 
-To turn a long playlist into batches of 50 (needs `yt-dlp`): `yt-dlp --flat-playlist --print url "$PLAYLIST" | split -l 50 - chunk-`, then build `ITEMS` for each `chunk-*` file with `jq -R '{url: .}' chunk-aa | jq -s .` and send one batch per file, one after another.
+To turn a long playlist into batches of 1,000 (needs `yt-dlp`): `yt-dlp --flat-playlist --print url "$PLAYLIST" | split -l 1000 - chunk-`, then build `ITEMS` for each `chunk-*` file with `jq -R '{url: .}' chunk-aa | jq -s .` and send one batch per file, one after another.
 
 `language` works as for single videos: `auto` (default: the video's own captions, falling back to the audio when there are none), `en`, `pt-BR`, `asr`, or a priority list like `en,es`.
 
@@ -99,6 +99,8 @@ jq '{status: .batch.status, counts: .batch.counts}' "$OUT"
 
 `status` is `pending`, `processing`, `completed` or `failed`; `counts` has `total`, `pending`, `success` and `failed`. A `completed` batch can still contain failed videos, so look at `counts.failed`. Wait up to about 30 minutes; if it is still running, give the user the batch id and stop. On HTTP 429 wait `Retry-After` seconds and continue.
 
+To end a batch early (the user changed their mind, or it costs too much), `POST /v1/batch/$BATCH/stop`: videos that have not started are not charged, fail as `STOPPED` and can be retried later; running ones finish.
+
 List the failed videos:
 
 ```bash
@@ -115,9 +117,11 @@ curl -sS -G -o "$BATCH.zip" -w '%{http_code}\n' "$API/v1/batch/$BATCH/export" \
 
 | `format` | Result |
 |---|---|
-| `zip` (default) | One file per video; `files` sets each file's format: `txt`, `srt`, `vtt`, `json`, `csv` |
+| `zip` (default) | One file per video; `files` sets each file's format: `txt`, `md`, `docx`, `srt`, `vtt`, `json`, `csv` |
 | `csv` | One row per video |
-| `txt`, `json`, `srt`, `vtt` | The whole batch in one file |
+| `md`, `docx`, `txt` | The whole batch as one document, with a heading and link per video. A `docx` past 450,000 words comes as a ZIP of its parts; add `split=true` to split `md` and `txt` the same way |
+| `json`, `srt`, `vtt` | The whole batch in one file |
+| `report` | A CSV of how each video went, without transcripts |
 
 Unpack with `unzip -o "$BATCH.zip" -d "$BATCH"`. Set `timestamps=false` for plain text. If the HTTP code is not 200 the file holds an error body: read it and delete the file.
 
