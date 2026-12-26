@@ -1,6 +1,6 @@
 ---
 name: youtube-playlist-transcripts
-description: "Transcribe a whole YouTube playlist, a channel, or a list of several YouTube links in one batch through YouTubeTranscript.net (https://youtubetranscript.net/bulk), then download everything as a ZIP, a CSV or a single file. Use when the user gives a youtube.com/playlist link, a channel link or @handle, or many video links and wants all their transcripts or subtitle files. Batches need an account that has bought a credit pack and hold up to 1,000 videos each. Uses the YouTubeTranscript.net MCP tools when they are available, otherwise curl with a YTT_API_KEY."
+description: "Transcribe a whole YouTube playlist, a channel, or a list of several YouTube links in one batch through YouTubeTranscript.net (https://youtubetranscript.net/bulk), then download everything as a ZIP, a CSV or a single file. Use when the user gives a youtube.com/playlist link, a channel link or @handle, or many video links and wants all their transcripts or subtitle files. Batches need a subscription or a credit pack and hold up to 1,000 videos each. Uses the YouTubeTranscript.net MCP tools when they are available, otherwise curl with a YTT_API_KEY."
 compatibility: "Needs the YouTubeTranscript.net MCP server, or curl and an API key in the YTT_API_KEY environment variable (jq recommended). yt-dlp is optional, for playlists longer than one batch."
 metadata: {"openclaw":{"primaryEnv":"YTT_API_KEY","envVars":[{"name":"YTT_API_KEY","required":false,"description":"YouTubeTranscript.net API key for the REST route, created at https://youtubetranscript.net/account/api-keys. Not needed when the YouTubeTranscript.net MCP server is connected."},{"name":"YTT_BASE_URL","required":false,"description":"Overrides the REST API base URL. Defaults to https://api.youtubetranscript.net."}],"homepage":"https://youtubetranscript.net/skills"}}
 ---
@@ -19,8 +19,8 @@ To find a playlist or channel by name, use `youtube-search`. For a single video 
 
 ## Before you start
 
-- **Batches need a bought credit pack.** Accounts that only use the free daily credits cannot create batches (HTTP 402).
-- **One batch holds at most `batch.itemsPerJob` videos, currently 1,000.** `GET /v1/usage` reports it (`0` until a pack is bought).
+- **Batches need a subscription or a credit pack.** Accounts that only use the free daily credits cannot create batches (HTTP 402).
+- **One batch holds at most `batch.itemsPerJob` videos, currently 1,000.** `GET /v1/usage` reports it (`0` until the account subscribes or buys a pack).
 - **The API has no offset.** `limit` takes the first N videos of a playlist or channel. For a playlist longer than 1,000, get the video links yourself (the user pastes them, or `yt-dlp` is installed) and send them as `items`, 1,000 per batch. If you cannot get the links, tell the user that only the first 1,000 can be done.
 - **Credits are spent per video**, when each video finishes: 1 credit per started 5 minutes of video (minimum 1), the same for captions and audio. Videos that fail are not charged. Cost is only known per video, so for an estimate sum `ceil(lengthSeconds / 300)` over `GET /v1/transcript/info` (free) of each video.
 - Tell the user how many videos you are about to send and the credits they have (`credits.available`), and wait for a yes unless they already told you to go ahead.
@@ -48,7 +48,7 @@ curl -sS "$API/v1/usage" -H "Authorization: Bearer $YTT_API_KEY" |
   jq '{purchased: .credits.hasPurchased, available: .credits.available, videosPerBatch: .batch.itemsPerJob}'
 ```
 
-If `purchased` is `false` (or `videosPerBatch` is `0`), stop: tell the user batches need a credit pack (https://youtubetranscript.net/pricing) and offer to do the videos one by one with `youtube-transcript` using their free daily credits instead.
+If `purchased` is `false` (or `videosPerBatch` is `0`), stop: tell the user batches need a subscription or a credit pack (https://youtubetranscript.net/pricing) and offer to do the videos one by one with `youtube-transcript` using their free daily credits instead.
 
 ## Step 3: create the batch (REST route)
 
@@ -142,7 +142,7 @@ Then repeat Step 4 and Step 5.
 |---|---|---|
 | 400 | `INVALID_REQUEST` | Send exactly one of `items`, `playlist`, `channel`; check the link and the item count. |
 | 401 | `API_KEY_REQUIRED`, `INVALID_API_KEY` | Ask the user to fix `YTT_API_KEY`. |
-| 402 | `INSUFFICIENT_CREDITS`, or batches not available before a purchase | Say which: read `/v1/usage`. Credit packs: https://youtubetranscript.net/pricing. Do not retry. |
+| 402 | `INSUFFICIENT_CREDITS`, or batches not available before a purchase | Say which: read `/v1/usage`. Subscriptions and credit packs: https://youtubetranscript.net/pricing. Do not retry. |
 | 404 | | No such batch for this account. |
 | 409 | | On retry: still running, or nothing to retry. |
 | 429 | `RATE_LIMITED` | Wait `Retry-After` seconds, then retry. |

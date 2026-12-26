@@ -7,7 +7,7 @@ metadata: {"openclaw":{"primaryEnv":"YTT_API_KEY","envVars":[{"name":"YTT_API_KE
 
 # YouTube search
 
-Find YouTube videos, channels and playlists through [YouTubeTranscript.net](https://youtubetranscript.net/youtube-video-search). Searching costs no credits and needs no `yt-dlp` or Google API key. A free account has a daily search limit; an account that has bought credits has none.
+Find YouTube videos, channels and playlists through [YouTubeTranscript.net](https://youtubetranscript.net/youtube-video-search). Searching costs no credits and needs no `yt-dlp` or Google API key. A free account has a daily search limit; an account with a subscription or a credit pack has none.
 
 [YouTubeTranscript.net](https://youtubetranscript.net/) · [REST API docs](https://youtubetranscript.net/api) · [MCP server](https://youtubetranscript.net/mcp) · [API key](https://youtubetranscript.net/account/api-keys)
 
@@ -67,7 +67,7 @@ curl -sS -G "$API/v1/search" --data-urlencode "q=climate" --data-urlencode "chan
 | 400 `INVALID_REQUEST`, `INVALID_CHANNEL` | A parameter is wrong or cannot be combined; the message says which. |
 | 401 | The key is missing or wrong. Ask the user to fix `YTT_API_KEY`. |
 | 404 `CHANNEL_NOT_FOUND` | No such channel. Search with `type=channel` to find it. |
-| 429 | Too many searches. Wait `Retry-After` seconds when that is a minute or less. A longer wait means the free account's searches for today are used up: stop and tell the user; an account that has bought credits has no limit (https://youtubetranscript.net/pricing). |
+| 429 | Too many searches. Wait `Retry-After` seconds when that is a minute or less. A longer wait means the free account's searches for today are used up: stop and tell the user; an account with a subscription or a credit pack has no limit (https://youtubetranscript.net/pricing). |
 | 503 `UNAVAILABLE` | YouTube did not answer. Retry once after a few seconds. |
 
 ## Give the user the result

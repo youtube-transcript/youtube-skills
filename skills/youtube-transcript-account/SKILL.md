@@ -49,11 +49,11 @@ Report these fields in plain words:
 | `credits.available` | What can be spent right now: `balance` plus today's free credits left |
 | `credits.balance` | Credits from bought packs |
 | `credits.freeToday` | `limit` (3 a day), `used`, `remaining`, and `resetsAt` (UTC midnight; free credits do not accumulate) |
-| `credits.hasPurchased` | `true` once the account has bought any pack |
-| `batch.itemsPerJob` | Videos allowed in one batch; `0` until a pack is bought |
+| `credits.hasPurchased` | `true` once the account has subscribed or bought any pack |
+| `batch.itemsPerJob` | Videos allowed in one batch; `0` until the account subscribes or buys a pack |
 | `limits.taskConcurrency`, `limits.activeTasks` | How many transcript jobs can run at once, and how many are running |
 
-To answer "can I afford this video": 1 credit covers up to 5 minutes, every started 5 minutes counts, minimum 1 (a 12-minute video is 3 credits; a 2-hour video is 24). Get the length for free from `GET /v1/transcript/info?url=...` (`lengthSeconds`). A video already in the library costs nothing to fetch again. Credit packs are at https://youtubetranscript.net/pricing.
+To answer "can I afford this video": 1 credit covers up to 5 minutes, every started 5 minutes counts, minimum 1 (a 12-minute video is 3 credits; a 2-hour video is 24). Get the length for free from `GET /v1/transcript/info?url=...` (`lengthSeconds`). A video already in the library costs nothing to fetch again. Subscriptions and credit packs are at https://youtubetranscript.net/pricing.
 
 ## The library
 

@@ -14,7 +14,7 @@ Each skill is a `SKILL.md`, two with a small Python script ([Agent Skills format
 |---|---|---|
 | [`youtube-transcript`](skills/youtube-transcript/SKILL.md) | Transcript of one YouTube video or Short, with or without timestamps, in a chosen caption language. Falls back to transcribing the audio when a video has no captions. Also video details. | `POST /v1/transcript`, `GET /v1/transcript/job/{id}`, `GET /v1/transcript/info` |
 | [`youtube-subtitles`](skills/youtube-subtitles/SKILL.md) | Subtitles as a file: SRT, VTT, TXT, Markdown or JSON. | `POST /v1/transcript`, `GET /v1/transcript/job/{id}`, `GET /v1/library/transcripts/youtube/{id}/download` |
-| [`youtube-playlist-transcripts`](skills/youtube-playlist-transcripts/SKILL.md) | A whole playlist, a channel or a list of videos in one batch (up to 1,000 videos, needs a bought credit pack), exported as ZIP, CSV or a single file. | `POST /v1/batch`, `GET /v1/batch/{id}`, `GET /v1/batch/{id}/export`, `POST /v1/batch/{id}/stop`, `POST /v1/batch/{id}/retry`, `GET /v1/usage` |
+| [`youtube-playlist-transcripts`](skills/youtube-playlist-transcripts/SKILL.md) | A whole playlist, a channel or a list of videos in one batch (up to 1,000 videos, needs a subscription or a credit pack), exported as ZIP, CSV or a single file. | `POST /v1/batch`, `GET /v1/batch/{id}`, `GET /v1/batch/{id}/export`, `POST /v1/batch/{id}/stop`, `POST /v1/batch/{id}/retry`, `GET /v1/usage` |
 | [`youtube-transcript-account`](skills/youtube-transcript-account/SKILL.md) | Credits and limits, plus the library of transcripts you already fetched: list, reread for free, delete. | `GET /v1/usage`, `GET /v1/library/transcripts`, `GET` and `DELETE /v1/library/transcripts/youtube/{id}` |
 | [`youtube-search`](skills/youtube-search/SKILL.md) | Find videos, channels and playlists by date, length, views or captions, or search inside one channel. Costs no credits. | `GET /v1/search` |
 
@@ -81,7 +81,7 @@ export YTT_API_KEY="ytt_..."
 
 Keep the key out of chats, commits and logs. The skills read it from the environment and never print it.
 
-Requests spend the same credits as the website: every account gets 3 free credits a day, one credit covers up to 5 minutes of video, and credit packs add more. Searching YouTube costs no credits; free accounts have a daily search limit ([pricing](https://youtubetranscript.net/pricing)). Batches need an account that has bought a pack. The skills tell your agent to say what a request will cost before spending more than 10 credits on one video.
+Requests spend the same credits as the website: every account gets 3 free credits a day, one credit covers up to 5 minutes of video, and subscriptions and credit packs add more. Searching YouTube costs no credits; free accounts have a daily search limit ([pricing](https://youtubetranscript.net/pricing)). Batches need a subscription or a credit pack. The skills tell your agent to say what a request will cost before spending more than 10 credits on one video.
 
 ## MCP server (optional)
 

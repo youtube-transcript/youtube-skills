@@ -115,7 +115,7 @@ Error bodies look like `{"error": {"code": "...", "message": "..."}}`.
 |---|---|---|
 | 400 | `INVALID_REQUEST`, `INVALID_VIDEO` | The link is not a single YouTube video, Short or 11-character id. Ask for a valid link. A playlist link goes to `youtube-playlist-transcripts`. |
 | 401 | `API_KEY_REQUIRED`, `INVALID_API_KEY` | The key is missing, mistyped or revoked. Ask the user to create or fix `YTT_API_KEY`. |
-| 402 | `INSUFFICIENT_CREDITS` | Not enough credits. The error has `creditsRequired` and `creditsAvailable`. Tell the user both numbers, that every account gets 3 free credits a day (UTC), and that credit packs are at https://youtubetranscript.net/pricing. Do not retry. |
+| 402 | `INSUFFICIENT_CREDITS` | Not enough credits. The error has `creditsRequired` and `creditsAvailable`. Tell the user both numbers, that every account gets 3 free credits a day (UTC), and that subscriptions and credit packs are at https://youtubetranscript.net/pricing. Do not retry. |
 | 404 | `NO_TRANSCRIPT` | No transcript could be made for this video. Tell the user; do not retry. |
 | 404 | `LANGUAGE_NOT_AVAILABLE` | `availableLanguages` lists the caption languages the video has. Offer one of them, or `asr` / `asr-<code>` to transcribe the audio instead. |
 | 409 | `CREDITS_CONFIRMATION_REQUIRED` | The video costs more than 10 credits (longer than 50 minutes). Nothing was charged. Tell the user the cost (see "Cost"), and repeat the request with `"confirmCredits": true` only if they agree. |
@@ -126,7 +126,7 @@ Error bodies look like `{"error": {"code": "...", "message": "..."}}`.
 ## Cost
 
 - 1 credit covers up to 5 minutes of video; every started 5 minutes counts, minimum 1. A 12-minute video is 3 credits, a 2-hour video is 24. Captions and audio transcription cost the same.
-- Every account gets 3 free credits a day (they reset at 00:00 UTC and do not accumulate). Credit packs add more.
+- Every account gets 3 free credits a day (they reset at 00:00 UTC and do not accumulate). Subscriptions and credit packs add more.
 - A video that is already in the user's library is free to fetch again.
 - Video details (`/v1/transcript/info`) are free.
 

@@ -98,7 +98,7 @@ curl -sS -G "$API/v1/search" --data-urlencode "q=creatine side effects" --data-u
 
 ## 2. Read them
 
-Get each transcript as described above, one after another. For more than 10 videos on an account that has bought credits, use `youtube-playlist-transcripts` instead.
+Get each transcript as described above, one after another. For more than 10 videos on an account with a subscription or a credit pack, use `youtube-playlist-transcripts` instead.
 
 After each video, write to `research-notes.md`: who is speaking and why they would know; each claim that bears on the question, with its time link; the evidence they give; what they sell or who sponsors them. Work from these notes, not from memory. If a video turns out to be off topic, say so and drop it.
 
